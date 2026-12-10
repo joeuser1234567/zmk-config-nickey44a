@@ -23,7 +23,7 @@
 
 / {
     behaviors {
-        mouse_scroll: mouse_scroll {
+        lpps_scroll_click: lpps_scroll_click {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
@@ -109,7 +109,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                                &trans  &trans  &trans    &mkp LCLK  &mouse_scroll SCROLL MCLK  &mkp RCLK
+                                &trans  &trans  &trans    &mkp LCLK  &lpps_scroll_click SCROLL MCLK  &mkp RCLK
             >;
         };
 
@@ -118,7 +118,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                                &trans  &trans  &trans    &mkp LCLK  &mouse_scroll SCROLL MCLK  &mkp RCLK
+                                &trans  &trans  &trans    &mkp LCLK  &lpps_scroll_click SCROLL MCLK  &mkp RCLK
             >;
         };
     };
