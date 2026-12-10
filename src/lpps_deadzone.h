@@ -9,6 +9,10 @@ static inline bool lpps_deadzone_filter(int32_t *value, int32_t threshold, bool 
                                        bool *frame_has_motion) {
     if (*value >= -threshold && *value <= threshold) {
         *value = 0;
+    } else {
+        /* Start at one count beyond the boundary instead of jumping directly
+         * to threshold + 1; preserve the gain for stronger input. */
+        *value += *value > 0 ? -threshold : threshold;
     }
     *frame_has_motion |= *value != 0;
     bool forward = *value != 0 || (sync && *frame_has_motion);

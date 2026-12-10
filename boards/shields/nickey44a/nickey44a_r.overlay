@@ -17,7 +17,7 @@
     lpps_deadzone: lpps_deadzone {
         compatible = "nickey,lpps-deadzone";
         #input-processor-cells = <0>;
-        threshold = <2>;
+        threshold = <5>;
     };
 
     pointing_listener: pointing_listener {
