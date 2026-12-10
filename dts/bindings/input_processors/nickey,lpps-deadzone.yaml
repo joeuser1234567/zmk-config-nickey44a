@@ -1,0 +1,8 @@
+description: Suppress small LPPS XY samples before scaling and automatic layer activation
+compatible: "nickey,lpps-deadzone"
+include: ip_zero_param.yaml
+properties:
+  threshold:
+    type: int
+    default: 2
+    description: Inclusive deadzone per axis in raw sensor units (0 to 127).
