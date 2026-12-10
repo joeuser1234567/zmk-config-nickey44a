@@ -1,5 +1,6 @@
 #include <assert.h>
 #include "../src/lpps_deadzone.h"
+#include "../src/lpps_auto_mouse.h"
 
 static void check_threshold(int threshold) {
     /* Exhaust all raw int8 XY frames, including one-axis movement and noise.
@@ -29,5 +30,23 @@ int main(void) {
     int32_t value = 1;
     assert(lpps_deadzone_filter(&value, 0, true, &pending));
     assert(value == 1 && !pending);
+
+    /* Gate layer activation/refresh separately; do not accumulate noise.
+     * Cursor motion is unchanged, and zero-valued Y sync must not activate. */
+    for (int raw = -128; raw <= 127; raw++) {
+        value = raw;
+        bool forward = lpps_deadzone_filter(&value, 5, true, &pending);
+        bool activate = forward && lpps_auto_mouse_should_activate(value, 3);
+        assert(activate == (raw < -8 || raw > 8));
+    }
+    for (int i = 0; i < 10000; i++) {
+        assert(!lpps_auto_mouse_should_activate(i % 7 - 3, 3));
+    }
+    value = 10;
+    assert(lpps_deadzone_filter(&value, 5, false, &pending));
+    assert(lpps_auto_mouse_should_activate(value, 3));
+    value = 0;
+    assert(lpps_deadzone_filter(&value, 5, true, &pending));
+    assert(!lpps_auto_mouse_should_activate(value, 3));
     return 0;
 }

@@ -1,0 +1,12 @@
+description: Gate temporary mouse layer activation without changing pointer events
+compatible: "nickey,lpps-auto-mouse"
+include: ip_two_param.yaml
+properties:
+  processor:
+    type: phandle
+    required: true
+    description: Temporary layer processor receiving qualifying movement events.
+  threshold:
+    type: int
+    default: 3
+    description: Inclusive per-axis threshold after deadzone and before pointer scaling.

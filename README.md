@@ -49,6 +49,11 @@ Bluetoothプロファイル1（`BT_SEL 1`）ではWindowsレイヤー、
 マウスレイヤーを有効化・延長しません。調整箇所は
 `boards/shields/nickey44a/nickey44a_r.overlay` の `lpps_deadzone` の `threshold` です。
 
+オートマウスレイヤーの起動・延長には、さらに `lpps_auto_mouse` の
+`threshold = <3>` を適用します。デッドゾーン適用後・速度倍率適用前の値で判定し、
+生の入力値がどちらかの軸で±8を超えたときだけ起動・延長します。
+小さな入力を累積して起動することはありません。この追加閾値はカーソル移動量を変更しません。
+
 ![Nickey44A Keymap](keymap-drawer/nickey44a.svg)
 
 ---
