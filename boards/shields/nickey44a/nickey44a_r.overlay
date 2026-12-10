@@ -5,12 +5,30 @@
 
 #include "nickey44a.dtsi"
 
+// Keep these indices aligned with config/nickey44a.keymap.
+#define MOUSE 6
+#define SCROLL 7
+
+&zip_temp_layer {
+    excluded-positions = <41 42 43>;
+};
+
 / {
     pointing_listener: pointing_listener {
         compatible = "zmk,input-listener";
         device = <&pointing_device>;
         input-processors = <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,
-                           <&zip_xy_scaler 1 2>;
+                           <&zip_xy_scaler 1 2>,
+                           <&zip_temp_layer MOUSE 1000>;
+
+        middle_scroll {
+            layers = <SCROLL>;
+            input-processors = <&zip_temp_layer MOUSE 1000>,
+                               <&zip_x_scaler 0 1>,
+                               <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
+                               <&zip_y_scaler 1 8>,
+                               <&zip_xy_to_scroll_mapper>;
+        };
 
         mo2_scroll {
             layers = <2>;
