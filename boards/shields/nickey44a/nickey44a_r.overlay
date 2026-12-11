@@ -28,13 +28,19 @@
         threshold = <3>;
     };
 
+    lpps_acceleration: lpps_acceleration {
+        compatible = "nickey,lpps-acceleration";
+        #input-processor-cells = <0>;
+        full-speed = <16>;
+    };
+
     pointing_listener: pointing_listener {
         compatible = "zmk,input-listener";
         device = <&pointing_device>;
         input-processors = <&lpps_deadzone>,
                            <&lpps_auto_mouse MOUSE 1000>,
                            <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,
-                           <&zip_xy_scaler 2 1>;
+                           <&lpps_acceleration>;
 
         middle_scroll {
             layers = <SCROLL>;

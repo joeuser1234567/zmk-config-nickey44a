@@ -1,0 +1,8 @@
+description: Pressure-dependent LPPS pointer gain from one half to two
+compatible: "nickey,lpps-acceleration"
+include: ip_zero_param.yaml
+properties:
+  full-speed:
+    type: int
+    default: 16
+    description: Post-deadzone axis magnitude reaching the existing 2x gain (1 to 127).
