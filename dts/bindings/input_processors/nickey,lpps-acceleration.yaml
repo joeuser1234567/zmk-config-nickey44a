@@ -1,4 +1,4 @@
-description: Pressure-dependent LPPS pointer gain from one half to two
+description: Pressure-dependent LPPS pointer gain from one to two
 compatible: "nickey,lpps-acceleration"
 include: ip_zero_param.yaml
 properties:
